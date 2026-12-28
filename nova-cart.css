@@ -1,19 +1,37 @@
-.menu .nova-cart-toggle {
+.nova-cart-toggle {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 900;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: auto;
-  height: 48px;
+  width: 60px;
+  height: 60px;
   margin: 0;
-  padding: 0 16px;
+  padding: 0;
   border: 0;
-  background: transparent;
+  border-radius: 50%;
+  background: #0756bc;
+  box-shadow: 0 4px 14px #0005;
   color: white;
   font: 400 16px/1.25 Arial, sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
-.menu .nova-cart-toggle:hover { background: #575757; }
+.nova-cart-toggle:hover { background: #064593; }
+.nova-cart-toggle svg { width: 27px; height: 27px; }
+.nova-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 21px;
+  padding: 2px 5px;
+  border-radius: 20px;
+  background: #d62828;
+  color: white;
+  font: 700 12px/1.4 Arial, sans-serif;
+}
 .nova-cart-dialog {
   box-sizing: border-box;
   width: min(540px, 92vw);
@@ -60,5 +78,5 @@
 .nova-cart-total { font-weight: bold; }
 .nova-cart-note { font-size: 13px; color: #526176; }
 @media (max-width: 600px) {
-  .menu .nova-cart-toggle { padding: 0 10px; font-size: 14px; }
+  .nova-cart-toggle { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); width: 54px; height: 54px; }
 }

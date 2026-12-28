@@ -1,6 +1,4 @@
 (() => {
-  const menu = document.querySelector('.menu');
-  if (!menu) return;
   const storageKey = 'nova-cart-v1';
   let cart = [];
   try {
@@ -19,7 +17,10 @@
   toggle.type = 'button';
   toggle.className = 'nova-cart-toggle';
   toggle.setAttribute('aria-haspopup', 'dialog');
-  menu.insertBefore(toggle, menu.querySelector('.nova-search') || null);
+  toggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 3h3l3 12h11l3-9H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+  </svg><span class="nova-cart-badge" aria-hidden="true">0</span>`;
+  document.body.appendChild(toggle);
   const dialog = document.createElement('dialog');
   dialog.className = 'nova-cart-dialog';
   dialog.setAttribute('aria-labelledby', 'nova-cart-title');
@@ -38,7 +39,8 @@
   function render() {
     const count = cart.reduce((sum, item) => sum + item.qty, 0);
     const amount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    toggle.textContent = 'Carrito (' + count + ')';
+    toggle.querySelector('.nova-cart-badge').textContent = String(count);
+    toggle.setAttribute('aria-label', 'Carrito de compras, ' + count + ' artículos');
     items.replaceChildren();
     if (!cart.length) {
       const empty = document.createElement('p');
