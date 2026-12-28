@@ -1,0 +1,23 @@
+html { min-height: 100%; }
+body {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  min-height: 100vh;
+  height: auto !important;
+}
+.nova-footer {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: auto;
+  padding: 16px 12px;
+  background: #20242b;
+  color: #fff;
+  text-align: center;
+  font: 400 14px/1.5 Arial, sans-serif;
+}
+body.nova-form-page > main {
+  margin: auto;
+  padding-top: 64px;
+}
