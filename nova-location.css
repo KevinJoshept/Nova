@@ -1,0 +1,63 @@
+.menu .nova-location-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: 48px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font: 400 14px/1.25 Arial, sans-serif;
+  cursor: pointer;
+}
+.menu .nova-location-trigger:hover { background: #575757; }
+.nova-location-trigger svg { width: 20px; height: 20px; flex: none; }
+.nova-location-trigger span { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nova-location-dialog {
+  box-sizing: border-box;
+  width: min(400px, 92vw);
+  padding: 22px;
+  border: 0;
+  border-radius: 12px;
+  background: white;
+  color: #172338;
+  text-align: left;
+  font: 400 16px/1.4 Arial, sans-serif;
+}
+.nova-location-dialog::backdrop { background: #0009; }
+.nova-location-dialog h2 { margin: 0 0 12px; color: #172338; }
+.nova-location-dialog form {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+.nova-location-dialog label { display: block; color: #172338; }
+.nova-location-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  margin: 6px 0 12px;
+  border: 1px solid #aab8cb;
+  border-radius: 5px;
+  color: #172338;
+  background: white;
+}
+.nova-location-dialog button {
+  width: auto;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: #0756bc;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+.nova-location-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nova-location-note { font-size: 13px; color: #526176; }
