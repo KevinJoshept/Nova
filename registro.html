@@ -1,14 +1,21 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Registro de nuevo usuario | Nova</title><link rel="icon" type="image/png" href="nova-icon.png">
-<link rel="stylesheet" href="stylesregistro.css"><link rel="stylesheet" href="nova-brand.css?v=3">
+<link rel="stylesheet" href="stylesregistro.css"><link rel="stylesheet" href="nova-brand.css?v=4">
+<style>
+.menu { display:flex; align-items:center; }
+.menu > .dropdown { position:relative; top:auto; left:auto; display:flex; align-items:center; height:48px; margin:0; padding:0; }
+.menu > .dropdown > a.dropbtn { position:static; display:inline-flex; align-items:center; justify-content:center; height:48px; margin:0; padding:0 20px; font:400 16px/1.25 Arial,sans-serif; color:white; text-decoration:none; background:transparent; border:0; }
+.menu > .dropdown > .dropdown-content { top:100%; left:0; }
+@media(max-width:600px) { .menu > .dropdown > a.dropbtn { padding:0 10px; font-size:14px; } }
+</style>
 </head><body><div class="menu">
     <a class="nova-brand" href="index.html" aria-label="Nova Technologies, inicio"><img src="Nova.png" alt="Nova Technologies"></a>
     <a href="index.html">Inicio</a>
 
     <div class="dropdown">
-      <button class="dropbtn">Tienda ▼</button>
-      <div class="dropdown-content">
+      <a class="dropbtn" href="#categorias" aria-label="Tienda, categorías">Tienda ▼</a>
+      <div class="dropdown-content" id="categorias">
         <a href="portatiles.html">Portátiles</a>
         <a href="todoenuno.html">Todo en uno</a>
         <a href="impresoras.html">Impresoras</a>
