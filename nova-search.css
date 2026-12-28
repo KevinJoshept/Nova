@@ -1,0 +1,84 @@
+.menu .nova-search {
+  position: relative;
+  margin: 4px 12px 4px auto;
+  font: 400 14px/1.3 Arial, sans-serif;
+  text-align: left;
+}
+.menu .nova-search .nova-search-form {
+  display: flex;
+  align-items: center;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.menu .nova-search input {
+  box-sizing: border-box;
+  width: 190px;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid #aab8cb;
+  border-radius: 5px 0 0 5px;
+  background: white;
+  color: #172338;
+  font: inherit;
+}
+.menu .nova-search button {
+  width: auto;
+  height: 36px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0 5px 5px 0;
+  background: #0756bc;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+.menu .nova-search-results {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 3000;
+  width: min(320px, 85vw);
+  max-height: 55vh;
+  overflow: auto;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  background: white;
+  color: #172338;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px #0004;
+}
+.nova-search-results[hidden] { display: none; }
+.menu .nova-search-results a {
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: 8px;
+  color: #123963;
+  font: inherit;
+  white-space: normal;
+  text-decoration: none;
+}
+.menu .nova-search-results a:hover,
+.menu .nova-search-results a:focus { background: #e7f1ff; }
+.nova-search-results small { display: block; color: #506079; }
+.nova-search-results li { padding: 0; }
+.nova-search-results li:not(:has(a)) { padding: 8px; }
+.nova-search-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 600px) {
+  .menu .nova-search { margin: 4px 8px; }
+  .menu .nova-search input { width: 130px; }
+}
