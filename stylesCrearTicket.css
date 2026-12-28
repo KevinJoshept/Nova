@@ -181,3 +181,16 @@ button:hover {
 .menu .dropdown { position: relative; top: auto; left: auto; display: flex; align-items: center; }
 .menu .dropbtn { display: block; width: auto; margin: 0; padding: 5px 20px; font: inherit; line-height: normal; background: transparent; border: none; }
 .menu .dropdown-content { top: 100%; left: 0; }
+
+/* Centrar horizontalmente el recuadro de Crear ticket. */
+body.nova-form-page > main.form-container {
+  box-sizing: border-box;
+  width: min(360px, calc(100% - 32px));
+  align-self: center;
+  margin-inline: auto;
+}
+main.form-container > form {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+}
