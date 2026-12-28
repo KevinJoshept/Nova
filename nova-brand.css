@@ -13,3 +13,45 @@
 @media (max-width: 600px) {
   .menu .nova-brand img { width: 90px; }
 }
+
+/* Alineación uniforme de los enlaces y del botón Tienda. */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.menu > a:not(.nova-brand),
+.menu > .dropdown > .dropbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 20px;
+  font: 400 16px/1.25 Arial, sans-serif;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.menu > .dropdown {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+}
+.menu > .dropdown > .dropbtn {
+  position: static;
+  width: auto;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.menu > .dropdown > .dropdown-content { top: 100%; left: 0; }
+@media (max-width: 600px) {
+  .menu > a:not(.nova-brand),
+  .menu > .dropdown > .dropbtn { padding: 0 10px; font-size: 14px; }
+}
