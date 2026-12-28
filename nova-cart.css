@@ -1,0 +1,64 @@
+.menu .nova-cart-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 48px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font: 400 16px/1.25 Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.menu .nova-cart-toggle:hover { background: #575757; }
+.nova-cart-dialog {
+  box-sizing: border-box;
+  width: min(540px, 92vw);
+  max-height: 85vh;
+  padding: 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #172338;
+  font: 400 16px/1.4 Arial, sans-serif;
+  text-align: left;
+}
+.nova-cart-dialog::backdrop { background: #0009; }
+.nova-cart-heading, .nova-cart-row, .nova-cart-controls, .nova-cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nova-cart-heading { justify-content: space-between; }
+.nova-cart-heading h2 { margin: 0; color: #172338; text-align: left; }
+.nova-cart-row {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-bottom: 1px solid #d8e0eb;
+  padding: 12px 0;
+}
+.nova-cart-row strong { flex: 1 1 100%; }
+.nova-cart-dialog button, .nova-cart-dialog .nova-cart-order {
+  box-sizing: border-box;
+  width: auto;
+  margin: 0;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: #0756bc;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nova-cart-dialog button:disabled,
+.nova-cart-dialog a[aria-disabled="true"] { opacity: .5; cursor: default; }
+.nova-cart-actions { flex-wrap: wrap; }
+.nova-cart-total { font-weight: bold; }
+.nova-cart-note { font-size: 13px; color: #526176; }
+@media (max-width: 600px) {
+  .menu .nova-cart-toggle { padding: 0 10px; font-size: 14px; }
+}
