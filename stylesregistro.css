@@ -56,8 +56,8 @@
 
     .dropdown {
       position: relative;
-      top: -10px;
-      left: 5px;
+      top: auto;
+      left: auto;
     }
 
     /* Estilos submenu*/
@@ -175,3 +175,9 @@ button:hover {
 .menu .dropdown-content a { color: white; }
 .menu .dropdown-content a:hover { color: #111; }
 .login a { display: inline-block; padding: 12px 18px; margin: 6px; background: #0051ff; color: white; border-radius: 6px; text-decoration: none; }
+
+/* Alineación del menú */
+.menu { align-items: center; }
+.menu .dropdown { position: relative; top: auto; left: auto; display: flex; align-items: center; }
+.menu .dropbtn { display: block; width: auto; margin: 0; padding: 5px 20px; font: inherit; line-height: normal; background: transparent; border: none; }
+.menu .dropdown-content { top: 100%; left: 0; }
