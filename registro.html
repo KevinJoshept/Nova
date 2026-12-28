@@ -15,54 +15,7 @@
 <link rel="stylesheet" href="nova-footer.css?v=1">
 <link rel="stylesheet" href="nova-cart.css?v=2">
 <script defer src="nova-cart.js?v=2"></script>
-<style>
-html { min-height: 100%; }
-body.registro-page {
-  box-sizing: border-box;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 60px 0 0;
-  margin: 0;
-}
-body.registro-page > main.Registro {
-  box-sizing: border-box;
-  width: min(420px, calc(100% - 32px));
-  margin: auto;
-  padding: 28px;
-  align-self: center;
-  background: #fff;
-  color: #172338;
-  border-radius: 12px;
-  box-shadow: 0 6px 24px #0004;
-  text-align: center;
-}
-body.registro-page main.Registro h1 {
-  margin: 0 0 18px;
-  color: #172338;
-  font-size: 26px;
-}
-body.registro-page main.Registro form {
-  box-sizing: border-box;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-  text-align: left;
-}
-body.registro-page main.Registro input {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #b9c4d2;
-  border-radius: 5px;
-}
-body.registro-page > .nova-footer { margin-top: 24px; }
-@media (max-width: 480px) {
-  body.registro-page > main.Registro { padding: 20px; }
-}
-</style>
-</head><body class="nova-form-page registro-page"><div class="menu">
+</head><body class="nova-form-page"><div class="menu">
     <a class="nova-brand" href="index.html" aria-label="Nova Technologies, inicio"><img src="Nova.png" alt="Nova Technologies"></a>
     <a href="index.html">Inicio</a>
 
@@ -78,7 +31,7 @@ body.registro-page > .nova-footer { margin-top: 24px; }
     <a href="login.html">Login</a>
     <a href="contacto.html">Contacto</a>
   </div>
-<main class="Registro"><h1>Registro de nuevo usuario</h1><form><label for="nombre">Nombre:</label><input id="nombre" type="text" required>
+<main class="Registro"><h1>Registro de nuevo usuario</h1><form><label for="nombre">Nombre:</label><input id="nombre" required>
 <label for="email">Correo electrónico:</label><input id="email" type="email" required>
 <label for="clave">Contraseña:</label><input id="clave" type="password" required>
 <button type="submit">Registrarse</button><p role="status" id="status"></p></form></main>
