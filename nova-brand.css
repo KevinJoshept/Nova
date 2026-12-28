@@ -1,0 +1,15 @@
+.menu .nova-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  flex: 0 0 auto;
+}
+.menu .nova-brand img {
+  display: block;
+  width: 120px;
+  height: auto;
+  max-width: none;
+}
+@media (max-width: 600px) {
+  .menu .nova-brand img { width: 90px; }
+}
