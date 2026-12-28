@@ -1,4 +1,4 @@
-/* Estilos para la pantalla principal */  
+/* Estilos para la pantalla principal */
 
 /*Datos de la imagen de fondo*/
     body {
@@ -7,7 +7,7 @@
     padding: 0;
     background-color: #f5f5f5;
     text-align: center;
-    background-image: url("https://www.nextibs.com/wp-content/uploads/2021/12/seguridad-informatica-scaled.jpeg"); /* Cambia la ruta a la imagen de fondo */
+    background-image: url("fondo.jpeg"); /* Cambia la ruta a la imagen de fondo */
     color: #FFFFFF;
     background-position: center center; /* Centra la imagen en la pantalla */
     background-size: cover;  /* Hace que la imagen cubra toda la pantalla */
@@ -22,8 +22,8 @@
       margin: 0;
       background-color: #f2f2f2;
       font-family: Arial, sans-serif;
-  
-  
+
+
 }
 
      .menu {
@@ -75,29 +75,29 @@
       padding: 12px 16px;
       text-decoration: none;
       display: block;
-      
+
     }
 
     .dropdown-content a:hover {
       background-color: #ddd;
-      
+
     }
 
     .dropdown:hover .dropdown-content {
       display: block;
-      
+
     }
 
     /* Para dar espacio al contenido debajo del menú */
     .Bienvenida {
       padding-top: 60px;
-      
+
 
     }
-  
-    
-    
-  
+
+
+
+
 /*Zona de Ingreso Y registro*/
 
 /* Contenedor del formulario */
@@ -109,7 +109,7 @@ form {
   width: 300px;
   justify-content: center;
   align-items: center;
-  
+
 }
 
 /* Títulos */
@@ -168,3 +168,10 @@ button:hover {
       padding: 8px;
       box-sizing: border-box;
     }
+* { box-sizing: border-box; }
+.menu { flex-wrap: wrap; }
+.menu .dropbtn { width: auto; margin: 0; font-weight: normal; }
+.dropdown:focus-within .dropdown-content { display: block; }
+.menu .dropdown-content a { color: white; }
+.menu .dropdown-content a:hover { color: #111; }
+.login a { display: inline-block; padding: 12px 18px; margin: 6px; background: #0051ff; color: white; border-radius: 6px; text-decoration: none; }
