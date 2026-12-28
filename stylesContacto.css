@@ -92,3 +92,6 @@
 .menu .dropdown-content a { color: white; }
 .menu .dropdown-content a:hover { color: #111; }
 .login a { display: inline-block; padding: 12px 18px; margin: 6px; background: #0051ff; color: white; border-radius: 6px; text-decoration: none; }
+
+.contacto-nova-logo { display: block; width: min(340px, 85vw); height: auto; margin: 90px auto 16px; }
+.contacto { margin-top: 16px; }
