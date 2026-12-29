@@ -28,6 +28,15 @@
     <button type="button" class="nova-cart-close" aria-label="Cerrar carrito">×</button></div>
     <div class="nova-cart-items"></div>
     <p class="nova-cart-total"></p>
+    <label class="nova-payment-label" for="nova-payment">Método de pago preferido</label>
+    <select id="nova-payment">
+      <option value="">Selecciona un método</option>
+      <option>Tarjeta débito</option>
+      <option>Tarjeta crédito</option>
+      <option>Nequi</option>
+      <option>Daviplata</option>
+      <option>Mercado Pago</option>
+    </select>
     <div class="nova-cart-actions"><button type="button" class="nova-cart-clear">Vaciar carrito</button>
     <a class="nova-cart-order">Solicitar pedido por correo</a></div>
     <p class="nova-cart-note">El pedido se enviará desde tu aplicación de correo. No se realiza ningún cobro en esta página.</p>`;
@@ -36,6 +45,23 @@
   const total = dialog.querySelector('.nova-cart-total');
   const clear = dialog.querySelector('.nova-cart-clear');
   const order = dialog.querySelector('.nova-cart-order');
+  const payment = dialog.querySelector('#nova-payment');
+  function updateOrder(amount, count) {
+    if (!count || !payment.value) {
+      order.removeAttribute('href');
+      order.setAttribute('aria-disabled', 'true');
+      order.tabIndex = -1;
+      return;
+    }
+    const body = 'Hola, deseo solicitar estos productos de Nova Technologies:\n\n' +
+      cart.map(item => item.qty + ' × ' + item.name + ' — ' + money(item.price * item.qty)).join('\n') +
+      '\n\nTotal estimado: ' + money(amount) + '\nMétodo preferido: ' + payment.value;
+    order.href = 'mailto:info@novasolutions.com?subject=' + encodeURIComponent('Solicitud de pedido Nova') +
+      '&body=' + encodeURIComponent(body);
+    order.removeAttribute('aria-disabled');
+    order.removeAttribute('tabindex');
+  }
+  payment.addEventListener('change', render);
   function render() {
     const count = cart.reduce((sum, item) => sum + item.qty, 0);
     const amount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -78,19 +104,8 @@
     });
     total.textContent = 'Total: ' + money(amount);
     clear.disabled = !count;
-    if (count) {
-      const body = 'Hola, deseo solicitar estos productos de Nova Technologies:\n\n' +
-        cart.map(item => item.qty + ' × ' + item.name + ' — ' + money(item.price * item.qty)).join('\n') +
-        '\n\nTotal estimado: ' + money(amount);
-      order.href = 'mailto:info@novasolutions.com?subject=' + encodeURIComponent('Solicitud de pedido Nova') +
-        '&body=' + encodeURIComponent(body);
-      order.removeAttribute('aria-disabled');
-      order.removeAttribute('tabindex');
-    } else {
-      order.removeAttribute('href');
-      order.setAttribute('aria-disabled', 'true');
-      order.tabIndex = -1;
-    }
+    payment.disabled = !count;
+    updateOrder(amount, count);
   }
   toggle.addEventListener('click', () => { render(); dialog.showModal(); });
   dialog.querySelector('.nova-cart-close').addEventListener('click', () => dialog.close());
