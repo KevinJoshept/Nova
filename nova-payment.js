@@ -2,7 +2,7 @@
   const methods = {
     debito: ['Tarjeta débito', 'https://www.mercadopago.com.co/herramientas-para-vender/check-out'],
     credito: ['Tarjeta crédito', 'https://www.mercadopago.com.co/herramientas-para-vender/check-out'],
-    nequi: ['Nequi', 'https://www.nequi.com.co/'],
+    nequi: ['Nequi', 'https://www.nequi.com.co/negocios'],
     daviplata: ['Daviplata', 'https://www.daviplata.com/'],
     'mercado-pago': ['Mercado Pago', 'https://www.mercadopago.com.co/']
   };
