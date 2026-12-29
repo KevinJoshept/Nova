@@ -37,6 +37,7 @@
       <option>Daviplata</option>
       <option>Mercado Pago</option>
     </select>
+    <a class="nova-cart-pay">Pagar</a>
     <div class="nova-cart-actions"><button type="button" class="nova-cart-clear">Vaciar carrito</button>
     <a class="nova-cart-order">Solicitar pedido por correo</a></div>
     <p class="nova-cart-note">El pedido se enviará desde tu aplicación de correo. No se realiza ningún cobro en esta página.</p>`;
@@ -46,13 +47,22 @@
   const clear = dialog.querySelector('.nova-cart-clear');
   const order = dialog.querySelector('.nova-cart-order');
   const payment = dialog.querySelector('#nova-payment');
+  const pay = dialog.querySelector('.nova-cart-pay');
+  const methods = { 'Tarjeta débito': 'debito', 'Tarjeta crédito': 'credito',
+    'Nequi': 'nequi', 'Daviplata': 'daviplata', 'Mercado Pago': 'mercado-pago' };
   function updateOrder(amount, count) {
     if (!count || !payment.value) {
+      pay.removeAttribute('href');
+      pay.setAttribute('aria-disabled', 'true');
+      pay.tabIndex = -1;
       order.removeAttribute('href');
       order.setAttribute('aria-disabled', 'true');
       order.tabIndex = -1;
       return;
     }
+    pay.href = 'pago-' + methods[payment.value] + '.html';
+    pay.removeAttribute('aria-disabled');
+    pay.removeAttribute('tabindex');
     const body = 'Hola, deseo solicitar estos productos de Nova Technologies:\n\n' +
       cart.map(item => item.qty + ' × ' + item.name + ' — ' + money(item.price * item.qty)).join('\n') +
       '\n\nTotal estimado: ' + money(amount) + '\nMétodo preferido: ' + payment.value;

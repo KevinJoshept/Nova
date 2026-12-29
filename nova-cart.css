@@ -75,6 +75,16 @@
 .nova-cart-dialog button:disabled,
 .nova-cart-dialog a[aria-disabled="true"] { opacity: .5; cursor: default; }
 .nova-cart-actions { flex-wrap: wrap; }
+.nova-cart-dialog .nova-cart-pay {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 9px 16px;
+  border-radius: 5px;
+  background: #0756bc;
+  color: white;
+  text-decoration: none;
+}
+.nova-cart-pay[aria-disabled="true"] { opacity: .5; cursor: default; }
 .nova-cart-total { font-weight: bold; }
 .nova-cart-note { font-size: 13px; color: #526176; }
 .nova-payment-label { display: block; margin: 12px 0 6px; font-weight: bold; color: #172338; }

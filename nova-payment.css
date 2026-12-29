@@ -1,0 +1,6 @@
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0c192b; color: #172338; font: 16px/1.5 Arial, sans-serif; }
+.payment-card { box-sizing: border-box; width: min(480px, calc(100% - 32px)); padding: 26px; border-radius: 12px; background: white; }
+.payment-card h1 { margin-top: 0; }
+.payment-card a { display: inline-block; margin: 6px 6px 0 0; color: #0756bc; }
+.payment-card a[hidden] { display: none; }
+.payment-card .continue { padding: 10px 15px; background: #0756bc; color: white; border-radius: 6px; text-decoration: none; }
