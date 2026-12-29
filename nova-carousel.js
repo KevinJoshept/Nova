@@ -7,8 +7,6 @@
   const pause = section.querySelector('[data-pause]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduced.matches;
-  let hovering = false;
-  let focused = false;
   window.NOVA_CAROUSEL_PRODUCTS.forEach(product => {
     const link = document.createElement('a');
     link.className = 'nova-carousel-card';
@@ -42,13 +40,9 @@
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   pause.addEventListener('click', () => { paused = !paused; updatePause(); });
-  section.addEventListener('mouseenter', () => { hovering = true; });
-  section.addEventListener('mouseleave', () => { hovering = false; });
-  section.addEventListener('focusin', () => { focused = true; });
-  section.addEventListener('focusout', event => { focused = section.contains(event.relatedTarget); });
   reduced.addEventListener('change', () => { paused = reduced.matches; updatePause(); });
   updatePause();
   setInterval(() => {
-    if (!paused && !hovering && !focused && !document.hidden) move(1);
-  }, 5000);
+    if (!paused && !document.hidden) move(1);
+  }, 3500);
 })();
