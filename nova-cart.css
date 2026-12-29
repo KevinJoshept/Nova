@@ -80,3 +80,14 @@
 @media (max-width: 600px) {
   .nova-cart-toggle { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); width: 54px; height: 54px; }
 }
+
+/* Centrar la ventana del carrito en las páginas de categorías. */
+.catalog-cart-page .nova-cart-dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(540px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
