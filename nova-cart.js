@@ -28,8 +28,8 @@
     <button type="button" class="nova-cart-close" aria-label="Cerrar carrito">×</button></div>
     <div class="nova-cart-items"></div>
     <p class="nova-cart-total"></p>
-    <label class="nova-payment-label" for="nova-payment">Método de pago preferido</label>
-    <select id="nova-payment">
+    <div class="nova-payment-label" id="nova-payment-label">Método de pago preferido</div>
+    <select id="nova-payment" hidden>
       <option value="">Selecciona un método</option>
       <option>Tarjeta débito</option>
       <option>Tarjeta crédito</option>
@@ -48,6 +48,33 @@
   const clear = dialog.querySelector('.nova-cart-clear');
   const order = dialog.querySelector('.nova-cart-order');
   const payment = dialog.querySelector('#nova-payment');
+  const choices = document.createElement('div');
+  choices.className = 'nova-payment-choices';
+  choices.setAttribute('role', 'radiogroup');
+  choices.setAttribute('aria-labelledby', 'nova-payment-label');
+  const paymentIcons = {
+    'Tarjeta débito': 'debito', 'Tarjeta crédito': 'credito', 'Nequi': 'nequi',
+    'Daviplata': 'daviplata', 'Mercado Pago': 'mercado-pago', 'PSE': 'pse'
+  };
+  for (const [name, icon] of Object.entries(paymentIcons)) {
+    const label = document.createElement('label');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'nova-payment-choice';
+    radio.value = name;
+    const image = document.createElement('img');
+    image.src = 'pago-icono-' + icon + '.svg';
+    image.alt = '';
+    const text = document.createElement('span');
+    text.textContent = name;
+    radio.addEventListener('change', () => {
+      payment.value = name;
+      payment.dispatchEvent(new Event('change'));
+    });
+    label.append(radio, image, text);
+    choices.appendChild(label);
+  }
+  payment.after(choices);
   const pay = dialog.querySelector('.nova-cart-pay');
   const methods = { 'Tarjeta débito': 'debito', 'Tarjeta crédito': 'credito',
     'Nequi': 'nequi', 'Daviplata': 'daviplata', 'Mercado Pago': 'mercado-pago', 'PSE': 'pse' };
@@ -116,6 +143,7 @@
     total.textContent = 'Total: ' + money(amount);
     clear.disabled = !count;
     payment.disabled = !count;
+    choices.querySelectorAll('input').forEach(radio => { radio.disabled = !count; });
     updateOrder(amount, count);
   }
   toggle.addEventListener('click', () => { render(); dialog.showModal(); });
