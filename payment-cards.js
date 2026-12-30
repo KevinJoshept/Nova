@@ -28,7 +28,17 @@
     status.textContent = 'El pago con tarjetas todavía no está habilitado. No se realizará ningún cobro.';
     button.disabled = true;
   } else {
-    status.textContent = 'Ingresa tu correo para continuar a Mercado Pago y elegir tu tarjeta.';
+    button.disabled = true;
+    status.textContent = 'Comprobando disponibilidad del pago…';
+    fetch(api + '/health', { signal: AbortSignal.timeout(75000) })
+      .then(async response => {
+        if (!response.ok || !(await response.json()).configured) throw new Error('No disponible');
+        status.textContent = 'Ingresa tu correo para continuar a Mercado Pago y elegir tu tarjeta.';
+        button.disabled = false;
+      })
+      .catch(() => {
+        status.textContent = 'El pago con tarjetas todavía no está disponible. Inténtalo más tarde.';
+      });
   }
   form.addEventListener('submit', async event => {
     event.preventDefault();
