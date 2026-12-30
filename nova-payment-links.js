@@ -5,5 +5,6 @@ window.NOVA_PAYMENT_LINKS = {
   credito: '',
   nequi: '',
   daviplata: '',
-  'mercado-pago': 'https://link.mercadopago.com.co/novatecnologies'
+  'mercado-pago': 'https://link.mercadopago.com.co/novatecnologies',
+  pse: 'https://link.mercadopago.com.co/novatecnologies'
 };

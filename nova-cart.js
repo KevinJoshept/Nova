@@ -36,6 +36,7 @@
       <option>Nequi</option>
       <option>Daviplata</option>
       <option>Mercado Pago</option>
+      <option>PSE</option>
     </select>
     <a class="nova-cart-pay">Pagar</a>
     <div class="nova-cart-actions"><button type="button" class="nova-cart-clear">Vaciar carrito</button>
@@ -49,7 +50,7 @@
   const payment = dialog.querySelector('#nova-payment');
   const pay = dialog.querySelector('.nova-cart-pay');
   const methods = { 'Tarjeta débito': 'debito', 'Tarjeta crédito': 'credito',
-    'Nequi': 'nequi', 'Daviplata': 'daviplata', 'Mercado Pago': 'mercado-pago' };
+    'Nequi': 'nequi', 'Daviplata': 'daviplata', 'Mercado Pago': 'mercado-pago', 'PSE': 'pse' };
   function updateOrder(amount, count) {
     if (!count || !payment.value) {
       pay.removeAttribute('href');

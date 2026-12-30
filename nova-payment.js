@@ -1,5 +1,6 @@
 (() => {
   const methods = {
+    pse: ['PSE', 'https://www.mercadopago.com.co/herramientas-para-vender/check-out'],
     debito: ['Tarjeta débito', 'https://www.mercadopago.com.co/herramientas-para-vender/check-out'],
     credito: ['Tarjeta crédito', 'https://www.mercadopago.com.co/herramientas-para-vender/check-out'],
     nequi: ['Nequi', 'https://www.nequi.com.co/negocios'],
@@ -18,7 +19,7 @@
   if (valid) {
     link.href = configured;
     link.hidden = false;
-    status.textContent = 'Continúa al enlace de cobro de Nova para completar el pago.';
+    status.textContent = method === 'pse' ? 'Continúa a Mercado Pago y selecciona PSE si está disponible en el checkout.' : 'Continúa al enlace de cobro de Nova para completar el pago.';
   } else {
     status.textContent = 'El enlace de cobro de Nova para este método todavía no está configurado. No se ha realizado ningún pago.';
   }
