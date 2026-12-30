@@ -1,15 +1,12 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pago con DaviPlata | Nova</title><link rel="icon" href="nova-icon.png?v=2" type="image/png">
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c192b;color:#172338;font:16px/1.5 Arial,sans-serif}
-main{box-sizing:border-box;width:min(480px,calc(100% - 32px));margin:20px auto;padding:22px;background:white;border-radius:12px}
-img{display:block;width:100%;height:auto;border-radius:8px}
-a{color:#0756bc}
-</style></head><body><main>
-<h1>Pago con DaviPlata</h1>
-<p>Escanea el QR Bre-B desde una aplicación bancaria o billetera compatible. Comprueba el destinatario y el valor antes de confirmar.</p>
-<img src="daviplata-qr.png" alt="Código QR de cobro Bre-B compartido por Nova">
-<p>El pago se realiza en la aplicación de tu entidad. Esta página no confirma automáticamente la transacción.</p>
+<link rel="stylesheet" href="nova-payment.css?v=1">
+<script defer src="nova-payment-links.js?v=1"></script><script defer src="nova-payment.js?v=1"></script>
+</head><body data-method="daviplata"><main class="payment-card">
+<img src="Nova.png?v=2" alt="Nova Technologies" style="width:100%;height:auto">
+<h1>Pago con DaviPlata</h1><p id="payment-status" role="status">Comprobando disponibilidad del pago.</p>
+<a id="continue-payment" class="continue" hidden>Continuar al pago</a>
+<a id="provider-info" target="_blank" rel="noopener">Información del proveedor</a>
 <a href="index.html">Volver a Nova</a>
 </main></body></html>
