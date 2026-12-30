@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nova-pagos
+    runtime: node
+    plan: free
+    rootDir: payments-backend
+    buildCommand: node --check server.mjs
+    startCommand: node server.mjs
+    envVars:
+      - key: MP_ACCESS_TOKEN
+        sync: false
+      - key: NOVA_SITE_ORIGIN
+        value: https://kevinjoshept.github.io
+      - key: NOVA_SITE_URL
+        value: https://kevinjoshept.github.io/Nova

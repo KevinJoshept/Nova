@@ -19,6 +19,8 @@ http.createServer(async (req, res) => {
     res.writeHead(code, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify(body));
   };
+  if (req.url === '/health' && req.method === 'GET')
+    return reply(token ? 200 : 503, { configured: Boolean(token) });
   if (req.url !== '/orders' || !['POST', 'OPTIONS'].includes(req.method)) return reply(404, { error: 'Ruta no encontrada' });
   if (req.headers.origin !== origin) return reply(403, { error: 'Origen no permitido' });
   if (req.method === 'OPTIONS') { res.writeHead(204); return res.end(); }
