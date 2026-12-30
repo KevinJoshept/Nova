@@ -19,14 +19,36 @@
     li.textContent = item.qty + ' × ' + item.name + ' — ' + money(item.qty * item.price);
     list.appendChild(li);
   }
-  document.querySelector('#card-order-total').textContent = 'Total: ' +
-    money(cart.reduce((sum, item) => sum + item.price * item.qty, 0));
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  document.querySelector('#card-order-total').textContent = 'Total: ' + money(total);
+  const showManualPayment = () => {
+    if (!cart.length || document.querySelector('#manual-payment')) return;
+    form.hidden = true;
+    form.style.display = 'none';
+    const section = document.createElement('section');
+    section.id = 'manual-payment';
+    const note = document.createElement('p');
+    note.textContent = 'Pago manual. En Mercado Pago escribe este monto en pesos colombianos: ' + total +
+      '. El pago no se vincula automáticamente al carrito. Contacta a Nova para confirmar tu pedido.';
+    const link = document.createElement('a');
+    link.className = 'continue';
+    link.href = 'https://link.mercadopago.com.co/novatecnologies';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Abrir enlace de pago de Nova';
+    const contact = document.createElement('a');
+    contact.href = 'contacto.html';
+    contact.textContent = 'Contactar a Nova';
+    section.append(note, link, contact);
+    form.after(section);
+  };
   if (!cart.length) {
     status.textContent = 'Agrega productos al carrito antes de pagar.';
     button.disabled = true;
   } else if (!api) {
-    status.textContent = 'El pago con tarjetas todavía no está habilitado. No se realizará ningún cobro.';
+    status.textContent = 'El pago automático todavía no está habilitado.';
     button.disabled = true;
+    showManualPayment();
   } else {
     button.disabled = true;
     status.textContent = 'Comprobando disponibilidad del pago…';
@@ -37,7 +59,8 @@
         button.disabled = false;
       })
       .catch(() => {
-        status.textContent = 'El pago con tarjetas todavía no está disponible. Inténtalo más tarde.';
+        status.textContent = 'El pago automático no está disponible. Puedes usar el enlace manual.';
+        showManualPayment();
       });
   }
   form.addEventListener('submit', async event => {
@@ -57,8 +80,9 @@
         throw new Error('Destino inesperado');
       window.location.assign(url.href);
     } catch {
-      status.textContent = 'No se pudo iniciar el pago. Inténtalo de nuevo más tarde.';
+      status.textContent = 'No se pudo iniciar el pago automático. También puedes usar el enlace manual.';
       button.disabled = false;
+      showManualPayment();
     }
   });
 })();
